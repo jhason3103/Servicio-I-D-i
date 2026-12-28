@@ -378,7 +378,7 @@ const PARTES = [
 const CODIGO = "311";
 const $ = s => document.querySelector(s);
 const dd = n => String(n + 1).padStart(2, "0");
-let parte = 0, i = 0;
+let parte = 0, i = 0, carga = 0;
 
 $("#formLlave").addEventListener("submit", e => {
   e.preventDefault();
@@ -459,8 +459,16 @@ function pintar() {
   $("#axnom").textContent = (parte === 0 ? AX_P : AX_L)[i];
 
   const v = $("#video"), espera = $("#enEspera");
+  const gen = ++carga;                     // cada carga tiene su número
   v.pause();
-  v.onerror = () => { v.hidden = true; espera.hidden = false; };
+  v.onerror = () => {                      // sólo cuenta el error de ESTA carga
+    if (gen !== carga) return;
+    v.hidden = true; espera.hidden = false;
+  };
+  v.onloadeddata = () => {                 // si cargó, el aviso se va
+    if (gen !== carga) return;
+    v.hidden = false; espera.hidden = true;
+  };
   v.hidden = false; espera.hidden = true;
   v.src = `videos/${PARTES[parte].pre}-${dd(i)}.mp4`;
   v.load();
