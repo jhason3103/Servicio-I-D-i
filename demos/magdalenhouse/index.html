@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demo · Caracterización de materia prima — MAGDALENHOUSE S.A.C.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul:#13294B; --azul2:#2E5C8A; --azul3:#5B8FBF; --verde:#2E7D52; --oro:#C8961E;
+  --rojo:#B3261E; --gris:#6B7280; --linea:#D5DCE6; --linea2:#E3E8EF;
+  --fondo:#F4F6FA; --crema:#FBF4E4;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--fondo);color:#111827}
+h1,h2,h3{margin:0;line-height:1.15;font-family:'Space Grotesk',Inter,sans-serif}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--azul2)}
+.hoja{width:min(1140px,calc(100% - 32px));margin:0 auto;background:#fff;
+  box-shadow:0 1px 3px rgba(19,41,75,.08),0 10px 36px rgba(19,41,75,.07)}
+
+/* ---------- puerta ---------- */
+#puerta{min-height:100dvh;display:grid;place-items:center;padding:36px 16px}
+.llave{width:min(420px,100%);background:#fff;border:1px solid var(--linea);
+  box-shadow:0 10px 36px rgba(19,41,75,.10);padding:0 0 32px;text-align:center}
+.llave .band{background:var(--azul);padding:22px;margin-bottom:28px}
+.llave .band .et{font-size:10px;letter-spacing:1.5px;color:var(--oro);font-weight:700}
+.llave .band h1{color:#fff;font-size:1.45rem;margin-top:7px}
+.llave .cuerpo{padding:0 32px}
+.llave p{color:#4B5563;font-size:.95rem;line-height:1.6;margin:0 0 22px}
+#codigo{width:100%;padding:14px;text-align:center;font-size:1.45rem;letter-spacing:.4em;font-weight:700;
+  font-family:'Space Grotesk',sans-serif;background:var(--fondo);border:1px solid var(--linea);color:var(--azul);outline:none}
+#codigo:focus{border-color:var(--azul2);background:#fff}
+.btn{width:100%;margin-top:13px;padding:14px;border:0;background:var(--azul);color:#fff;
+  font-weight:600;letter-spacing:.05em;font-size:.9rem;text-transform:uppercase}
+.btn:hover{background:#0d1d37}
+#aviso{color:var(--rojo);font-size:.88rem;min-height:1.3em;margin-top:11px}
+.pie-llave{margin-top:22px;font-size:.78rem;color:#8A95A5;line-height:1.5}
+
+/* ---------- demo ---------- */
+#demo{display:none;padding:22px 0 44px}
+.volver-top{width:min(1140px,calc(100% - 32px));margin:0 auto 14px;font-size:.85rem;text-decoration:none;display:inline-block}
+
+.band{background:var(--azul);padding:22px 40px 20px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.band .et{font-size:11px;letter-spacing:1.6px;color:var(--oro);font-weight:700;margin-bottom:7px}
+.band h1{font-size:clamp(1.3rem,2.4vw,1.82rem);color:#fff}
+.band .baja{font-size:.82rem;color:#A9BCD4;margin-top:6px}
+.chakana{display:grid;grid-template-columns:repeat(5,11px);grid-template-rows:repeat(5,11px);gap:3px;flex:0 0 auto;margin-bottom:4px}
+@media(max-width:700px){.chakana{display:none}.band{padding:20px 22px}}
+
+.partes{display:flex;border-bottom:1px solid var(--linea)}
+.parte{flex:1;border:0;border-bottom:3px solid transparent;background:#fff;padding:14px 18px;text-align:left;color:var(--gris)}
+.parte:hover{background:var(--fondo)}
+.parte[aria-selected=true]{border-bottom-color:var(--oro);color:var(--azul);background:var(--fondo)}
+.parte b{display:block;font-size:.95rem;font-weight:700}
+.parte span{font-size:.8rem;color:#8A95A5}
+.parte[aria-selected=true] span{color:var(--azul2)}
+
+.tablero{display:grid;grid-template-columns:300px 1fr;min-height:560px}
+@media(max-width:860px){.tablero{grid-template-columns:1fr}}
+.rail{background:var(--fondo);border-right:1px solid var(--linea);padding:18px 0}
+@media(max-width:860px){.rail{border-right:0;border-bottom:1px solid var(--linea);padding:12px 0}}
+.rail button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;
+  text-align:left;padding:7px 20px 7px 18px;color:var(--gris);font-size:.82rem;line-height:1.35}
+.rail button:hover{background:#E9EEF6}
+.rail button.activo{color:var(--azul);font-weight:700}
+.rail button.hecho{color:var(--verde)}
+.punto{width:9px;height:9px;background:#C9D2DE;flex:0 0 auto}
+.rail button.activo .punto{background:var(--oro)}
+.rail button.hecho .punto{background:var(--verde)}
+.num{font-size:.7rem;font-weight:700;letter-spacing:.5px;width:20px;flex:0 0 auto}
+
+.panel{padding:26px 40px 32px}
+@media(max-width:700px){.panel{padding:22px}}
+.cab{display:flex;align-items:baseline;gap:13px;margin-bottom:4px;flex-wrap:wrap}
+.cab .grande{font-family:'Space Grotesk',sans-serif;font-size:2.7rem;font-weight:700;color:var(--oro);line-height:1}
+.cab .de{font-size:.76rem;color:#8A95A5}
+.chip{margin-left:auto;font-size:.63rem;letter-spacing:1.3px;font-weight:700;color:#fff;background:var(--azul2);padding:5px 11px}
+.panel h2{font-size:clamp(1.25rem,2.2vw,1.55rem);color:var(--azul);margin-bottom:9px}
+.accion{font-size:.94rem;color:#374151;line-height:1.6;margin:0 0 16px}
+.muestras{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;align-items:center}
+.mrot{font-size:.62rem;letter-spacing:1.2px;font-weight:700;color:#8A95A5;margin-right:3px}
+.mchip{font-size:.72rem;font-weight:700;padding:4px 9px;background:#E8F1E9;border:1px solid #BFDCC8;color:var(--verde)}
+.mchip.no{background:#FBE0DD;border-color:#F0C2BD;color:var(--rojo)}
+
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:700px){.dos{grid-template-columns:1fr;gap:20px}}
+.rotulo{font-size:.62rem;letter-spacing:1.3px;font-weight:700;margin-bottom:9px}
+.rotulo.p{color:var(--azul2)} .rotulo.r{color:var(--verde)}
+.param{border-left:3px solid var(--azul3);padding-left:11px;margin-bottom:11px}
+.param b{display:block;font-size:.78rem;font-weight:700;color:var(--azul);line-height:1.3}
+.param span{display:block;font-size:.81rem;color:#4B5563;line-height:1.45;margin-top:2px}
+.reg{display:flex;gap:9px;margin-bottom:9px}
+.reg i{color:var(--verde);font-style:normal;font-weight:700;font-size:.85rem;flex:0 0 auto;line-height:1.45}
+.reg span{font-size:.81rem;color:#374151;line-height:1.45}
+
+.anexoEtapa{margin-top:22px;background:#F4F6FA;border:1px solid var(--linea);border-left:4px solid var(--verde);padding:12px 16px}
+.axrot{display:block;font-size:.6rem;letter-spacing:1.2px;font-weight:700;color:var(--verde);margin-bottom:5px}
+.axlink{font-size:.88rem;font-weight:600;color:var(--azul);text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.axlink:hover{color:var(--azul2);text-decoration:underline}
+.axlink::after{content:"descargar";font-size:.68rem;font-weight:600;letter-spacing:.3px;color:#fff;background:var(--azul2);padding:3px 8px}
+.zonaVideo{display:flex;justify-content:flex-end;margin-top:26px}
+@media(max-width:860px){.anexoEtapa{margin-top:22px;background:#F4F6FA;border:1px solid var(--linea);border-left:4px solid var(--verde);padding:12px 16px}
+.axrot{display:block;font-size:.6rem;letter-spacing:1.2px;font-weight:700;color:var(--verde);margin-bottom:5px}
+.axlink{font-size:.88rem;font-weight:600;color:var(--azul);text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.axlink:hover{color:var(--azul2);text-decoration:underline}
+.axlink::after{content:"descargar";font-size:.68rem;font-weight:600;letter-spacing:.3px;color:#fff;background:var(--azul2);padding:3px 8px}
+.zonaVideo{justify-content:stretch}}
+.marco{width:min(560px,100%);border:1px solid var(--linea)}
+.marco video{display:block;width:100%;aspect-ratio:16/9;background:#0d1626}
+.marco video[hidden]{display:none}
+.enEspera{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:20px;
+  background:#0d1626;color:#9fb0c9;font-size:.82rem;line-height:1.6}
+.credito{padding:8px 13px;font-size:.72rem;color:#6B7280;background:var(--fondo);border-top:1px solid var(--linea)}
+
+.ojo{margin-top:22px;background:var(--crema);border-left:4px solid var(--oro);padding:12px 16px;
+  font-size:.83rem;color:#7A5C10;line-height:1.52;font-weight:500}
+.nav{display:flex;gap:12px;align-items:center;margin-top:24px;padding-top:18px;border-top:1px solid var(--linea)}
+.nav button{padding:10px 24px;font-size:.84rem;font-weight:600}
+.nav .ant{background:#fff;border:1px solid var(--azul);color:var(--azul)}
+.nav .sig{background:var(--azul);border:0;color:#fff}
+.nav button:disabled{opacity:.35;cursor:default}
+.firma{margin-left:auto;font-size:.72rem;color:#8A95A5}
+
+/* ---------- anexos ---------- */
+.anexos{padding:30px 40px 36px;border-top:1px solid var(--linea);background:var(--fondo)}
+@media(max-width:700px){.anexos{padding:24px 22px}}
+.anexos h2{font-size:1.2rem;color:var(--azul);margin-bottom:7px}
+.anexos .intro2{font-size:.88rem;color:#4B5563;line-height:1.6;max-width:74ch;margin:0 0 18px}
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.doc{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--linea);padding:14px 16px;text-decoration:none;transition:.15s}
+.doc:hover{border-color:var(--azul2);box-shadow:0 2px 10px rgba(19,41,75,.09)}
+.dico{flex:0 0 auto;width:30px;height:30px;display:grid;place-items:center}
+.dico svg{width:21px;height:21px}
+.dico.word{color:#2E5C8A}.dico.excel{color:#2E7D52}
+.dtxt{display:block;min-width:0}
+.doc b{display:block;color:var(--azul);font-size:.86rem;line-height:1.35;margin-bottom:4px}
+.doc span{display:block;font-size:.78rem;color:var(--gris);line-height:1.5}
+.dmeta{margin-top:6px;font-size:.7rem!important;letter-spacing:.4px;font-weight:600;color:var(--azul2)!important}
+.doc b{display:block;color:var(--azul);font-size:.86rem;line-height:1.35;margin-bottom:4px}
+.doc span{font-size:.78rem;color:var(--gris);line-height:1.5}
+.bajadas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+@media(max-width:700px){.bajadas{grid-template-columns:1fr}}
+.bajada{display:block;background:#fff;border:1px solid var(--azul2);border-left:4px solid var(--azul2);padding:14px 17px;text-decoration:none;transition:.15s}
+.bajada:hover{box-shadow:0 2px 10px rgba(19,41,75,.1)}
+.bajada b{display:block;color:var(--azul);font-size:.92rem;margin-bottom:4px}
+.bajada span{display:block;font-size:.78rem;color:var(--gris);line-height:1.5}
+.fmts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.fmt{display:flex;gap:11px;align-items:flex-start;background:#fff;border:1px solid var(--linea);padding:11px 14px}
+.fcod{flex:0 0 auto;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.82rem;color:#fff;background:var(--azul);padding:3px 8px}
+.ftxt{display:block;min-width:0}
+.fmt b{display:block;color:var(--azul);font-size:.82rem;line-height:1.35;margin-bottom:3px}
+.fmt span{display:block;font-size:.74rem;color:var(--gris);line-height:1.45}
+.pedir{margin-top:18px;background:#fff;border-left:4px solid var(--azul2);padding:14px 17px;font-size:.85rem;color:#374151;line-height:1.6}
+footer{padding:18px 40px;font-size:.75rem;color:#8A95A5;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--linea)}
+</style>
+</head>
+<body>
+
+<div id="puerta">
+  <form class="llave" id="formLlave">
+    <div class="band" style="display:block;text-align:center;padding:26px 22px">
+      <div class="et">ACCESO RESERVADO</div>
+      <h1>MAGDALENHOUSE S.A.C.</h1>
+    </div>
+    <div class="cuerpo">
+      <p>Demo del protocolo de caracterización de materia prima. Ingresa el código que te entregó la consultoría.</p>
+      <input id="codigo" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="•••" aria-label="Código de acceso">
+      <button class="btn" type="submit">Entrar</button>
+      <div id="aviso" role="status"></div>
+      <div class="pie-llave">Consultoría SERVICIOS DE I+D+i<br>Mg. Ing. Jhason Alama</div>
+    </div>
+  </form>
+</div>
+
+<div id="demo">
+  <a class="volver-top" href="../../index.html#demos">← Volver al sitio</a>
+  <div class="hoja">
+
+    <div class="band">
+      <div>
+        <div class="et">PIEC1SMT-1-P-011-26 · MAGDALENHOUSE S.A.C.</div>
+        <h1 id="bandTitulo">Preparación de muestras, paso a paso</h1>
+        <div class="baja" id="bandBaja">Del hueso y la patita de res a las cinco muestras que van al laboratorio</div>
+      </div>
+      <div class="chakana" aria-hidden="true">
+        <i></i><i style="background:#C8961E"></i><i style="background:#C8961E"></i><i style="background:#C8961E"></i><i></i>
+        <i style="background:#C8961E"></i><i style="background:#2E5C8A"></i><i style="background:#2E5C8A"></i><i style="background:#2E5C8A"></i><i style="background:#C8961E"></i>
+        <i style="background:#C8961E"></i><i style="background:#2E5C8A"></i><i></i><i style="background:#2E5C8A"></i><i style="background:#C8961E"></i>
+        <i style="background:#C8961E"></i><i style="background:#2E5C8A"></i><i style="background:#2E5C8A"></i><i style="background:#2E5C8A"></i><i style="background:#C8961E"></i>
+        <i></i><i style="background:#C8961E"></i><i style="background:#C8961E"></i><i style="background:#C8961E"></i><i></i>
+      </div>
+    </div>
+
+    <div class="partes" role="tablist" aria-label="Partes del protocolo">
+      <button class="parte" role="tab" aria-selected="true" type="button"><b>A · En planta</b><span>Lo que hace la empresa, del corte al envío · 10 pasos</span></button>
+      <button class="parte" role="tab" aria-selected="false" type="button"><b>B · En el laboratorio</b><span>Lo que hace el ITP con cada muestra · 8 etapas</span></button>
+    </div>
+
+    <div class="tablero">
+      <nav class="rail" id="rail" aria-label="Etapas"></nav>
+      <div class="panel">
+        <div class="cab">
+          <span class="grande" id="nGrande">01</span>
+          <span class="de">de <span id="nTotal">10</span></span>
+          <span class="chip" id="quien">EMPRESA</span>
+        </div>
+        <h2 id="titulo"></h2>
+        <p class="accion" id="accion"></p>
+        <div class="muestras" id="muestras"></div>
+        <div class="dos">
+          <div><div class="rotulo p">PARÁMETROS</div><div id="params"></div></div>
+          <div><div class="rotulo r" id="rotR">QUÉ HAY QUE REGISTRAR</div><div id="registrar"></div></div>
+        </div>
+        <div class="anexoEtapa" id="anexoEtapa">
+          <span class="axrot">FORMATO QUE SE LLENA EN ESTA ETAPA</span>
+          <a class="axlink" id="axlink" href="anexos/Anexos_Formatos_de_Registro_BioShot.xlsx" download><span id="axnom"></span></a>
+        </div>
+        <div class="zonaVideo">
+          <div class="marco">
+            <video id="video" controls playsinline preload="none"></video>
+            <div class="enEspera" id="enEspera" hidden>El video de esta etapa está en preparación</div>
+            <div class="credito">Elaborado por Mg. Ing. Jhason Alama</div>
+          </div>
+        </div>
+        <div class="ojo" id="ojo" hidden></div>
+        <div class="nav">
+          <button class="ant" id="ant" type="button">Anterior</button>
+          <button class="sig" id="sig" type="button">Siguiente</button>
+          <span class="firma">Consultoría SERVICIOS DE I+D+i</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="anexos">
+      <h2>Anexos: formatos de registro</h2>
+      <p class="intro2">Los formatos en blanco que se llenan durante el protocolo, uno por etapa. Cada paso del demo indica cuál le corresponde.</p>
+      <div class="bajadas">
+        <a class="bajada" href="anexos/Anexos_Formatos_de_Registro_BioShot.xlsx" download><b>Descargar los 12 formatos en Excel</b><span>Se llenan en pantalla. Las celdas amarillas son las que usted completa; las verdes se calculan solas.</span></a>
+        <a class="bajada" href="anexos/Anexos_Formatos_de_Registro_BioShot.pdf" download><b>Descargar para imprimir (PDF)</b><span>13 páginas en A4 horizontal, para llenar a mano en planta y en el laboratorio.</span></a>
+      </div>
+      <div class="fmts">
+        <div class="fmt"><span class="fcod">A1</span><span class="ftxt"><b>Recepción de materia prima</b><span>Paso 1 · Planta</span></span></div>
+        <div class="fmt"><span class="fcod">A2</span><span class="ftxt"><b>Limpieza y acondicionamiento</b><span>Pasos 2 y 3 · Planta</span></span></div>
+        <div class="fmt"><span class="fcod">A3</span><span class="ftxt"><b>Rendimiento de despiece de la patita</b><span>Paso 4 · Planta</span></span></div>
+        <div class="fmt"><span class="fcod">A4</span><span class="ftxt"><b>Corte, tuétano y molienda</b><span>Pasos 5 y 6 · Planta</span></span></div>
+        <div class="fmt"><span class="fcod">A5</span><span class="ftxt"><b>Composición de las cinco muestras</b><span>Pasos 7 y 8 · Planta</span></span></div>
+        <div class="fmt"><span class="fcod">A6</span><span class="ftxt"><b>Etiquetas de muestra y contramuestra</b><span>Paso 9 · Planta</span></span></div>
+        <div class="fmt"><span class="fcod">A7</span><span class="ftxt"><b>Acta de muestreo y entrega al ITP</b><span>Paso 10 · Planta</span></span></div>
+        <div class="fmt"><span class="fcod">B1</span><span class="ftxt"><b>Acta de recepción en el ITP</b><span>Etapa 1 · Laboratorio</span></span></div>
+        <div class="fmt"><span class="fcod">B2</span><span class="ftxt"><b>Caracterización de la materia prima</b><span>Etapa 2 · Laboratorio</span></span></div>
+        <div class="fmt"><span class="fcod">B3</span><span class="ftxt"><b>Condiciones de proceso aplicadas</b><span>Etapas 3 a 7 · Laboratorio</span></span></div>
+        <div class="fmt"><span class="fcod">B4</span><span class="ftxt"><b>Balance de masa por etapa</b><span>Etapa 8 · Laboratorio</span></span></div>
+        <div class="fmt"><span class="fcod">B5</span><span class="ftxt"><b>Cuadro de decisión: S/ por kg de colágeno</b><span>Etapa 8 · Laboratorio</span></span></div>
+      </div>
+      <div class="pedir">Llene los formatos a medida que avanza, no al final. Un peso que no se anotó en el momento ya no se recupera, y sin él la muestra deja de ser comparable con las demás.</div>
+    </section>
+
+    <footer>
+      <span>Elaborado por Mg. Ing. Jhason Alama · Consultoría SERVICIOS DE I+D+i</span>
+      <span>Hito 1 · ProInnóvate San Martín</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+const PLANTA = [
+ {l:"Recepción y registro",q:"EMPRESA",t:"Recepción y registro",
+  a:"Recibir el hueso de res y la patita entera. No cortar, no lavar y no despiezar nada todavía: primero se pesa y se registra lo que llegó.",
+  p:[["Peso de la patita","3 a 4 kg — pesarla en balanza, nunca estimarla"],["Temperatura de llegada","7 °C o menos"],["Precio pagado","Hueso S/ 2.00 por kg · Patita S/ 30 a 35 la unidad"]],
+  r:["Fecha, camal de origen y guía de remisión","Peso de recepción de cada lote","Fotografía del lote completo","Código de lote: BS-H-01 para hueso, BS-P-01 para patita"],
+  o:"El peso real de la patita es el dato que decide la materia prima del proyecto. Pésala antes de tocarla."},
+ {l:"Lavado del hueso",q:"EMPRESA",t:"Lavado del hueso",
+  a:"Retirar la carne adherida, el tejido conectivo y la suciedad. Lavar con agua potable y dejar escurrir.",
+  p:[["Agua","Potable, a temperatura ambiente"],["Objetivo","Hueso limpio, sin restos cárnicos visibles"]],
+  r:["Peso antes y después del lavado","Merma de limpieza, en % del peso recibido"]},
+ {l:"Escaldado y depilado de la patita",q:"EMPRESA",t:"Escaldado y depilado de la patita",
+  a:"Sumergir la patita en agua caliente para aflojar el pelo. Depilar, raspar y lavar hasta que la piel quede limpia.",
+  p:[["Temperatura","65 a 70 °C"],["Tiempo","3 a 5 minutos"],["Criterio de fin","El pelo sale con el raspado, sin resistencia"]],
+  r:["Peso antes y después del escaldado","Si queda pelo, repetir y dejarlo anotado"],
+  o:"El pelo que no salga aquí termina en el producto. Es queratina: no hidroliza y arrastra olor."},
+ {l:"Despiece de la patita",q:"EMPRESA",t:"Despiece de la patita",
+  a:"Separar la patita en sus fracciones y pesar cada una por separado. Es la etapa que más información entrega de todo el protocolo.",
+  p:[["Pezuña o casco","Se separa y se descarta — es queratina, no colágeno"],["Fracciones a pesar","Piel · Tendón y cartílago · Hueso · Grasa · Merma"],["Herramienta","Cuchillo deshuesador y sierra de mano"]],
+  r:["Peso en gramos de cada fracción","Porcentaje que representa cada fracción del peso total","Fotografía de las fracciones separadas y rotuladas"],
+  o:"Este cuadro de rendimiento de despiece vale tanto como el análisis: es lo que permite costear la patita."},
+ {l:"Corte del hueso y retiro del tuétano",q:"EMPRESA",t:"Corte del hueso y retiro del tuétano",
+  a:"Reducir el hueso limpio a trozos manejables y, al abrirlo, retirar el tuétano. La médula es casi solo grasa: no aporta colágeno, embadurna el molino y estorba en la desmineralización.",
+  p:[["Equipo","Sierra de cinta para carnicería"],["Tamaño objetivo","Trozos de 5 cm o menos"],["Retiro del tuétano","Mecánico, con el hueso frío pero no congelado"],["Destino del tuétano","Subproducto: se vende en el mercado local"]],
+  r:["Equipo utilizado y responsable","Peso antes y después del corte","Peso del tuétano recuperado, aparte"],
+  o:"El tuétano que no se saque aquí entra al molino, lo embadurna y arruina la molienda fina. Pésalo: no es merma, es subproducto que entra al costeo."},
+ {l:"Molienda",q:"EMPRESA",t:"Molienda",
+  a:"Moler cada material al tamaño que el proceso necesita. Esta es la corrección principal frente al primer ensayo, donde el hueso entró entero.",
+  p:[["Hueso","1 cm o menos — ideal 3 a 5 mm"],["Piel y tendón","Picadora de carne con disco de 5 mm"],["Temperatura del molido","Por debajo de 15 °C"]],
+  r:["Molino y tamaño de malla utilizados","Temperatura del producto al salir del molino","Peso antes y después de moler"],
+  o:"Muele en frío o con pausas. El hueso genera calor al molerse y desnaturaliza justamente lo que vas a extraer."},
+ {l:"Armado de las cinco muestras",q:"EMPRESA",t:"Armado de las cinco muestras",
+  a:"Componer cada muestra con el material ya molido, pesando exactamente lo que entra en cada una.",
+  p:[["M1","Hueso de res molido"],["M2","Patita completa molida, sin pezuña"],["M3","Piel y tendón de la patita"],["M4","Hueso de la patita"],["M5","Mezcla 70 hueso de res : 30 piel"]],
+  r:["Composición exacta de cada muestra, en gramos","Responsable del armado y fecha"]},
+ {l:"Homogeneizado y cuarteo",q:"EMPRESA",t:"Homogeneizado y cuarteo",
+  a:"Mezclar cada muestra y reducirla por cuarteo hasta obtener una porción que represente al conjunto.",
+  p:[["Método","Extender, dividir en cuatro, tomar dos cuartos opuestos y repetir"],["Por qué importa","Sin cuarteo se analiza lo que quedó arriba, no la muestra"]],
+  r:["Número de cuarteos realizados en cada muestra"]},
+ {l:"Envasado y rotulado",q:"EMPRESA",t:"Envasado y rotulado",
+  a:"Envasar cada muestra y su contramuestra, y rotular de modo que nada dependa de la memoria de quien las preparó.",
+  p:[["Cantidad al laboratorio","1 kg por muestra"],["Contramuestra","500 g por muestra, se queda en la empresa congelada"],["Envase","Bolsa de polietileno de primer uso, doble"]],
+  r:["Etiqueta con código, descripción, fecha, peso neto y responsable","Acta de muestreo firmada por quien preparó y quien revisó"]},
+ {l:"Congelado y envío al ITP",q:"EMPRESA",t:"Congelado y envío al ITP",
+  a:"Congelar las muestras y despacharlas sin romper la cadena de frío en ningún punto del traslado.",
+  p:[["Congelación","−18 °C, mínimo 12 horas antes del envío"],["Transporte","Caja isotérmica con geles refrigerantes"],["Documento","Guía de remisión más acta de entrega"]],
+  r:["Temperatura al despachar y al recibir","Hora de salida y hora de llegada","Cargo de recepción firmado por el ITP"],
+  o:"Pide al ITP que registre la temperatura al recibir. Si una muestra llegó descongelada, su resultado ya no es comparable con las demás."}
+];
+
+const LAB = [
+ {l:"Recepción y verificación",q:"ITP",t:"Recepción y verificación de las muestras",
+  a:"Antes de abrir nada, el laboratorio comprueba que las cinco muestras llegaron en condiciones comparables entre sí. Una muestra que viajó distinto ya no sirve para comparar con las demás.",
+  m:["M1","M2","M3","M4","M5"],
+  p:[["Temperatura al recibir","Se mide y se anota, muestra por muestra"],["Integridad","Envase cerrado, rótulo legible, sin líquido liberado"],["Peso de recepción","Contrastado con el peso declarado en el acta"]],
+  r:["Temperatura de cada muestra al llegar","Peso recibido frente al peso despachado","Cargo de recepción firmado y devuelto a la empresa"],
+  o:"Si una muestra llegó descongelada hay que decirlo ahora, no al final: su resultado no se puede comparar con el de las otras cuatro."},
+ {l:"Caracterización de la materia prima",q:"ITP",t:"Caracterización de la materia prima",
+  a:"Analizar cada muestra tal como llegó. Esto fija el punto de partida: sin este bloque no hay forma de saber cuánto se recuperó después.",
+  m:["M1","M2","M3","M4","M5"],
+  p:[["Humedad","Estufa 105 °C — permite expresar todo en base seca"],["Ceniza total","Mufla 550 °C — es el mineral de partida"],["Grasa total","Soxhlet"],["Proteína","Kjeldahl con factor 5.55, no 6.25"],["Hidroxiprolina","ISO 3496 o AOAC 990.26, declarando el factor"],["pH","Potenciométrico"]],
+  r:["Cada resultado con su método, su unidad y su base, húmeda o seca","Si informa colágeno, el factor de conversión aplicado"],
+  o:"Exigir que declaren si la cifra es hidroxiprolina o colágeno. En el primer ensayo se reportó 1.04 %; si eso era hidroxiprolina, el colágeno real rondaba 7.8 %."},
+ {l:"Desengrase",q:"ITP",t:"Desengrase",
+  a:"Retirar la grasa de cada muestra antes de cualquier otro tratamiento. La grasa bloquea el paso del ácido y después aparece como olor y rancidez en el liofilizado.",
+  m:["M1","M2","M3","M4","M5"],
+  p:[["Temperatura","70 a 80 °C — no pasar de 80"],["Tiempo","Con material molido fino la grasa sale rápido; el reloj no manda"],["Fin de la etapa","Grasa residual medida, no inspección visual"]],
+  r:["Grasa residual de cada muestra, por Soxhlet","Peso de la grasa recuperada: es subproducto, no merma"],
+  o:"Por encima de 80 °C el colágeno empieza a gelatinizarse antes de tiempo. Y el esfuerzo rinde: en producción de gelatina, cada punto porcentual de grasa que se quita al hueso de partida da cerca de 0.4 % más de rendimiento."},
+ {l:"Desmineralización",q:"ITP",t:"Desmineralización",
+  a:"Disolver el mineral del hueso con ácido diluido hasta liberar la oseína. Es la etapa que faltó en el primer ensayo y la razón del bajo rendimiento.",
+  m:["M1","M2","M4","M5"],no:["M3"],
+  p:[["Ácido","HCl diluido, 4 a 6 %"],["Relación sólido:líquido","1:3 a 1:5"],["Temperatura y tiempo","Ambiente, 24 a 72 h renovando el ácido"],["Punto final","Ceniza residual por debajo de 2 a 3 %"]],
+  r:["Ceniza residual de la oseína de cada muestra","Horas reales y número de renovaciones de ácido","Fotografía de la oseína: debe doblarse sin quebrarse"],
+  o:"El ácido no es para ablandar: es para disolver la hidroxiapatita. Mientras el mineral siga ahí, ninguna enzima llega al colágeno, por fino que se haya molido. La M3 no pasa por aquí porque la piel no tiene mineral que disolver."},
+ {l:"Lavado a pH neutro",q:"ITP",t:"Lavado a pH neutro",
+  a:"Arrastrar el ácido residual con agua hasta devolver el material a pH neutro, para que la enzima pueda trabajar en su rango.",
+  m:["M1","M2","M4","M5"],
+  p:[["Agua","Hasta arrastre completo del ácido"],["Punto final","pH del agua de lavado, neutro"]],
+  r:["pH final del agua de lavado de cada muestra","Volumen de agua empleado"]},
+ {l:"Hidrólisis con endoproteasa",q:"ITP",t:"Hidrólisis con endoproteasa (Corolase)",
+  a:"Cortar la cadena de colágeno en fragmentos con la endoproteasa. Es la etapa que genera el rendimiento: aquí se decide cuánto colágeno se recupera.",
+  m:["M1","M2","M3","M4","M5"],
+  p:[["Temperatura","55 a 60 °C"],["pH","El que indica la ficha técnica de la enzima"],["Enzima:sustrato","1 a 3 %"],["Tiempo","2 a 4 horas"]],
+  r:["Grado de hidrólisis, por pH-stat, OPA o TNBS","Dosis real de enzima y condiciones efectivamente aplicadas","Rendimiento de hidrolizado por muestra"]},
+ {l:"Hidrólisis con exopeptidasa",q:"ITP",t:"Hidrólisis con exopeptidasa (Corolase)",
+  a:"Recortar los extremos de los fragmentos con la exopeptidasa. Esta etapa no sube el rendimiento: su función es quitar el amargor que deja la primera.",
+  m:["M1","M2","M3","M4","M5"],
+  p:[["Temperatura","50 a 55 °C"],["Tiempo","1 a 2 horas"],["Momento","Al cierre de la etapa anterior, sin enfriar"]],
+  r:["Grado de hidrólisis final","Evaluación de amargor antes y después"],
+  o:"Si se salta esta etapa el producto rinde igual pero sabe mal, y el amargor no se corrige después con saborizante."},
+ {l:"Inactivación, secado y entrega",q:"ITP",t:"Inactivación, liofilización y entrega",
+  a:"Detener la enzima, secar el hidrolizado y entregar los resultados junto con las condiciones que los produjeron.",
+  m:["M1","M2","M3","M4","M5"],
+  p:[["Inactivación","85 a 90 °C durante 10 a 15 minutos"],["Secado","Liofilización"],["Control del polvo","Humedad y actividad de agua"]],
+  r:["Humedad y actividad de agua del polvo de cada muestra","Gel SDS-PAGE con marcador visible y lectura de la fracción 1 a 5 kDa","Balance de masa por etapa, de entrada y de salida","Contramuestra de 50 g como mínimo por tratamiento","Registro fotográfico: molido, oseína y polvo final"],
+  o:"La columna que decide no es el porcentaje de colágeno sino los soles por kilo de colágeno recuperado. Con el hueso a S/ 2.00 y la patita a S/ 9.29 el kilo, la patita tendría que rendir 4.6 veces más para empatar."}
+];
+
+const AX_P = ['A1 · Recepción de materia prima', 'A2 · Limpieza y acondicionamiento', 'A2 · Limpieza y acondicionamiento', 'A3 · Rendimiento de despiece de la patita', 'A4 · Corte, tuétano y molienda', 'A4 · Corte, tuétano y molienda', 'A5 · Composición de las cinco muestras', 'A5 · Composición de las cinco muestras', 'A6 · Etiquetas de muestra y contramuestra', 'A7 · Acta de muestreo y entrega al ITP'];
+const AX_L = ['B1 · Acta de recepción en el ITP', 'B2 · Caracterización de la materia prima', 'B3 · Condiciones de proceso aplicadas', 'B3 · Condiciones de proceso aplicadas', 'B3 · Condiciones de proceso aplicadas', 'B3 · Condiciones de proceso aplicadas', 'B3 · Condiciones de proceso aplicadas', 'B4 · Balance de masa  y  B5 · Cuadro de decisión'];
+const PARTES = [
+  {steps:PLANTA, pre:"planta", rot:"QUÉ HAY QUE REGISTRAR",
+   tit:"Preparación de muestras, paso a paso",
+   baja:"Del hueso y la patita de res a las cinco muestras que van al laboratorio"},
+  {steps:LAB, pre:"lab", rot:"QUÉ DEBE MEDIR Y ENTREGAR",
+   tit:"Qué hace el laboratorio con cada muestra",
+   baja:"De las cinco muestras al hidrolizado, con el punto de control de cada etapa"}
+];
+const CODIGO = "311";
+const $ = s => document.querySelector(s);
+const dd = n => String(n + 1).padStart(2, "0");
+let parte = 0, i = 0;
+
+$("#formLlave").addEventListener("submit", e => {
+  e.preventDefault();
+  if ($("#codigo").value.trim() === CODIGO) {
+    try { sessionStorage.setItem("mh-demo", "1"); } catch (_) {}
+    abrir();
+  } else {
+    $("#aviso").textContent = "Código incorrecto. Vuelve a intentarlo.";
+    $("#codigo").value = ""; $("#codigo").focus();
+  }
+});
+function abrir() {
+  $("#puerta").style.display = "none";
+  $("#demo").style.display = "block";
+  rail(); pintar();
+}
+try { if (sessionStorage.getItem("mh-demo") === "1") abrir(); } catch (_) {}
+
+document.querySelectorAll(".parte").forEach((b, k) => b.addEventListener("click", () => {
+  if (parte === k) return;
+  parte = k; i = 0;
+  document.querySelectorAll(".parte").forEach((x, n) => x.setAttribute("aria-selected", n === k));
+  rail(); pintar();
+}));
+
+function rail() {
+  const P = PARTES[parte];
+  $("#nTotal").textContent = P.steps.length;
+  $("#rotR").textContent = P.rot;
+  $("#bandTitulo").textContent = P.tit;
+  $("#bandBaja").textContent = P.baja;
+  $("#rail").innerHTML = P.steps.map((p, k) =>
+    `<button type="button" data-k="${k}"><span class="punto"></span><span class="num">${dd(k)}</span><span class="et2"></span></button>`
+  ).join("");
+  document.querySelectorAll("#rail .et2").forEach((el, k) => { el.textContent = P.steps[k].l; });
+}
+$("#rail").addEventListener("click", e => {
+  const b = e.target.closest("button[data-k]");
+  if (b) { i = +b.dataset.k; pintar(); }
+});
+$("#ant").addEventListener("click", () => { if (i > 0) { i--; pintar(); } });
+$("#sig").addEventListener("click", () => { if (i < PARTES[parte].steps.length - 1) { i++; pintar(); } });
+
+function pintar() {
+  const P = PARTES[parte].steps, c = P[i];
+  document.querySelectorAll("#rail button").forEach((b, k) => {
+    b.classList.toggle("activo", k === i);
+    b.classList.toggle("hecho", k < i);
+  });
+  $("#nGrande").textContent = dd(i);
+  $("#quien").textContent = c.q;
+  $("#titulo").textContent = c.t;
+  $("#accion").textContent = c.a;
+
+  const mu = $("#muestras");
+  if (c.m) {
+    mu.innerHTML = '<span class="mrot">MUESTRAS</span>' +
+      c.m.map(() => '<span class="mchip"></span>').join("") +
+      (c.no || []).map(() => '<span class="mchip no"></span>').join("");
+    mu.querySelectorAll(".mchip:not(.no)").forEach((el, n) => { el.textContent = c.m[n]; });
+    mu.querySelectorAll(".mchip.no").forEach((el, n) => { el.textContent = c.no[n] + " no pasa"; });
+    mu.style.display = "flex";
+  } else { mu.innerHTML = ""; mu.style.display = "none"; }
+
+  $("#params").innerHTML = c.p.map(() => `<div class="param"><b></b><span></span></div>`).join("");
+  document.querySelectorAll("#params .param").forEach((el, n) => {
+    el.querySelector("b").textContent = c.p[n][0];
+    el.querySelector("span").textContent = c.p[n][1];
+  });
+  $("#registrar").innerHTML = c.r.map(() => `<div class="reg"><i>✓</i><span></span></div>`).join("");
+  document.querySelectorAll("#registrar .reg span").forEach((el, n) => { el.textContent = c.r[n]; });
+
+  const ojo = $("#ojo");
+  if (c.o) { ojo.textContent = c.o; ojo.hidden = false; } else { ojo.hidden = true; }
+  $("#ant").disabled = i === 0;
+  $("#sig").disabled = i === P.length - 1;
+
+  $("#axnom").textContent = (parte === 0 ? AX_P : AX_L)[i];
+
+  const v = $("#video"), espera = $("#enEspera");
+  v.pause();
+  v.onerror = () => { v.hidden = true; espera.hidden = false; };
+  v.hidden = false; espera.hidden = true;
+  v.src = `videos/${PARTES[parte].pre}-${dd(i)}.mp4`;
+  v.load();
+}
+</script>
+</body>
+</html>
