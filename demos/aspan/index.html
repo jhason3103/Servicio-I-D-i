@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panifica Perú · Propuesta para ASPAN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--guinda:#7A1230;--guinda2:#5C0D24;--trigo:#D19A1E;--miel:#F3D9A0;--crema:#FBF5EA;--harina:#FFFDF8;--corteza:#2B1A12;--miga:#6B5445;--linea:#E6D6BD}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;background:var(--crema);color:var(--corteza);line-height:1.6}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.18;text-wrap:balance}
+a{color:var(--guinda)}
+:focus-visible{outline:3px solid var(--trigo);outline-offset:3px}
+.caja{width:min(1080px,calc(100% - 36px));margin:0 auto}
+
+/* puerta */
+#puerta{min-height:100dvh;display:grid;place-items:center;padding:32px 18px;background:linear-gradient(rgba(43,16,14,.55),rgba(43,16,14,.7)),url(img/panes.jpg) center/cover}
+.llave{width:min(420px,100%);background:var(--harina);border-radius:18px;padding:34px 30px 28px;text-align:center}
+.llave h1{color:var(--guinda);font-size:1.75rem;margin:14px 0 8px}
+.llave p{color:var(--miga);font-size:.95rem;margin-bottom:20px}
+#codigo{width:100%;padding:13px;text-align:center;font:700 1.5rem Poppins,sans-serif;letter-spacing:.4em;border:2px solid var(--linea);border-radius:12px;background:#fff;color:var(--guinda)}
+#codigo:focus{border-color:var(--trigo);outline:none}
+.btn{width:100%;margin-top:12px;padding:14px;border:0;border-radius:12px;background:var(--guinda);color:#fff;font:600 1rem Poppins,sans-serif;cursor:pointer}
+.btn:hover{background:var(--guinda2)}
+#aviso{color:#B3261E;font-size:.88rem;min-height:1.5em;margin-top:9px}
+.pie-llave{font-size:.8rem;color:var(--miga);margin-top:6px}
+
+/* portada */
+.portada{position:relative;color:#fff;background:linear-gradient(90deg,rgba(74,10,30,.95) 0%,rgba(74,10,30,.82) 42%,rgba(74,10,30,.12) 85%),url(img/panes.jpg) center 60%/cover;padding:26px 0 96px}
+.volver{color:var(--miel);font-size:.9rem;text-decoration:none}
+.volver:hover{text-decoration:underline}
+.portada h1{font-size:clamp(2.6rem,7vw,4.6rem);margin:48px 0 12px;letter-spacing:-.02em}
+.portada .sub{font-size:clamp(1.05rem,2.2vw,1.35rem);max-width:30ch;font-weight:500}
+.portada .para{margin-top:20px;color:var(--miel);font-size:.95rem;max-width:44ch}
+.onda{position:absolute;left:0;right:0;bottom:-1px;height:34px;width:100%;display:block}
+
+section{padding:52px 0 8px}
+h2{color:var(--guinda);font-size:clamp(1.6rem,3.4vw,2.2rem);margin-bottom:10px}
+.lead{color:var(--miga);max-width:64ch;margin-bottom:22px}
+.video{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#2B1A12}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.enlace{display:inline-block;margin-top:14px;font-weight:600}
+
+.cols{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+.lineas{list-style:none;margin:18px 0 0;padding:0}
+.lineas li{padding:11px 0;border-top:1px solid var(--linea)}
+.lineas b{color:var(--guinda)}
+.monto{background:var(--guinda);color:#fff;border-radius:18px;padding:26px 26px 22px}
+.monto h3{font-size:1rem;font-weight:600;color:var(--miel)}
+.monto .tot{font-size:2.1rem;font-weight:700;margin:2px 0 16px;font-variant-numeric:tabular-nums}
+.barra{display:flex;height:16px;border-radius:9px;overflow:hidden;gap:2px;margin-bottom:14px}
+.barra i:nth-child(1){flex:59.95;background:var(--trigo)}.barra i:nth-child(2){flex:10.04;background:#fff}.barra i:nth-child(3){flex:30.01;background:#C98B9C}
+.fila{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:baseline;padding:6px 0;font-size:.92rem}
+.fila i{width:12px;height:12px;border-radius:4px}
+.fila span:last-child{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.monto p{font-size:.84rem;margin-top:12px;color:#F6E6DC}
+
+.metas{display:grid;grid-template-columns:repeat(4,1fr);margin-top:34px;border-block:2px solid var(--trigo)}
+.metas div{padding:16px 14px}
+.metas b{display:block;font-size:2rem;line-height:1.1;color:var(--guinda)}
+.metas span{font-size:.88rem;color:var(--miga)}
+
+.pasos{list-style:none;margin:0;padding:0}
+.pasos li{display:grid;grid-template-columns:130px 26px 1fr;gap:14px;position:relative;padding-bottom:20px}
+.pasos time{font-weight:700;color:var(--guinda);text-align:right}
+.pasos i{width:26px;height:18px;margin-top:4px;border-radius:50%;background:linear-gradient(#E8B04A,#C67F1B);position:relative;z-index:1}
+.pasos i::after{content:"";position:absolute;left:7px;right:7px;top:8px;height:2px;border-radius:2px;background:#8A4E0C}
+.pasos li:not(:last-child)::before{content:"";position:absolute;left:156px;top:18px;bottom:-6px;width:2px;background:var(--linea)}
+.pasos b{display:block}
+.pasos span{color:var(--miga);font-size:.92rem}
+.pasos .cierre b{color:#B3261E}
+
+.descarga{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:14px;padding:20px 24px;background:#F6E3BC;border-radius:16px}
+.descarga p{color:#5a4433;font-size:.92rem}
+.baja{display:inline-block;background:var(--guinda);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:12px;white-space:nowrap}
+.baja:hover{background:var(--guinda2)}
+
+.docs{border-top:2px solid var(--trigo)}
+.doc{display:grid;grid-template-columns:74px 1fr auto;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--linea)}
+.doc .cod{font-size:1.7rem;font-weight:700;color:var(--guinda)}
+.doc h3{font-size:1.05rem}
+.doc p{color:var(--miga);font-size:.92rem}
+.doc .firma{color:var(--corteza)}
+.ojo{margin-top:20px;padding:16px 20px;border-radius:14px;background:#fff;border:1px solid var(--linea);font-size:.93rem}
+.ojo b{color:var(--guinda)}
+
+footer{margin-top:60px;background:var(--guinda2);color:#fff;padding:30px 0}
+footer .caja{display:flex;justify-content:space-between;gap:18px 40px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--miel);display:inline-block;padding:4px 0}
+footer .datos{display:flex;gap:8px 26px;flex-wrap:wrap}
+@media(max-width:760px){
+ .cols{grid-template-columns:minmax(0,1fr);gap:26px}.metas{grid-template-columns:1fr 1fr}
+ .portada{background:linear-gradient(rgba(74,10,30,.9),rgba(74,10,30,.6)),url(img/panes.jpg) center/cover}
+ .pasos li{grid-template-columns:26px 1fr}.pasos time{grid-column:2;text-align:left;grid-row:1}.pasos i{grid-row:1;grid-column:1}.pasos div{grid-column:2;margin-top:-12px}
+ .pasos li:not(:last-child)::before{left:12px}
+ .doc{grid-template-columns:52px 1fr}.doc .baja{grid-column:2;justify-self:start}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div id="puerta">
+  <form class="llave" id="formLlave">
+    <svg width="92" height="50" viewBox="0 0 92 50" aria-hidden="true"><ellipse cx="46" cy="27" rx="44" ry="21" fill="#D19A1E"/><ellipse cx="46" cy="24" rx="41" ry="18" fill="#E8B04A"/><path d="M22 18c5 3 8 9 8 16M42 13c5 4 8 12 8 21M62 15c4 4 6 9 6 16" fill="none" stroke="#8A4E0C" stroke-width="4" stroke-linecap="round"/></svg>
+    <h1>Panifica Perú</h1>
+    <p>Propuesta reservada para ASPAN. Ingrese el código que le entregó la consultoría.</p>
+    <input id="codigo" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="Código de acceso">
+    <button class="btn" type="submit">Entrar</button>
+    <div id="aviso" role="status"></div>
+    <div class="pie-llave">Mg. Ing. Jhason Alama<br>Consultoría SERVICIOS DE I+D+i</div>
+  </form>
+</div>
+
+<div id="demo" hidden>
+<header class="portada">
+  <div class="caja">
+    <a class="volver" href="../../index.html#demos">← Volver al sitio</a>
+    <h1>Panifica Perú</h1>
+    <p class="sub">Un centro que lleva tecnología peruana a las panaderías y pastelerías</p>
+    <p class="para">Propuesta para la Asociación Peruana de Empresarios de la Panadería y Pastelería (ASPAN). Concurso PROCIENCIA E062-2027-02.</p>
+  </div>
+  <svg class="onda" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><path fill="#FBF5EA" d="M0 34V20Q50 0 100 20T200 20T300 20T400 20T500 20T600 20T700 20T800 20T900 20T1000 20T1100 20T1200 20V34Z"/></svg>
+</header>
+
+<main class="caja">
+  <section id="video">
+    <h2>El proyecto en 10 minutos</h2>
+    <p class="lead">El problema del sector, qué hacen otros países, cómo funcionaría el centro y qué gana ASPAN.</p>
+    <div class="video"><iframe id="yt" title="Video de la propuesta Panifica Perú" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <a class="enlace" href="https://youtu.be/bG4S85A-whE" target="_blank" rel="noopener">Ver el video en YouTube</a>
+  </section>
+
+  <section id="resumen">
+    <h2>Resumen del proyecto</h2>
+    <div class="cols">
+      <div>
+        <p>ASPAN crearía y conduciría un Centro de Transferencia Tecnológica. El centro visita la panadería, identifica el problema, busca la solución en universidades y centros de investigación, y acompaña su adopción. Para las empresas, el servicio sería gratuito durante los 24 meses.</p>
+        <ul class="lineas">
+          <li><b>Energía y horneado.</b> Gastar menos combustible por kilo de pan.</li>
+          <li><b>Mermas y proceso.</b> Perder menos masa y menos pan sin vender.</li>
+          <li><b>Vida útil e inocuidad.</b> Producto que dura más y cumple la norma.</li>
+          <li><b>Harinas peruanas.</b> Papa, quinua, kiwicha y otros cultivos en el pan.</li>
+        </ul>
+      </div>
+      <div class="monto">
+        <h3>Presupuesto propuesto</h3>
+        <div class="tot">S/ 1,334,500</div>
+        <div class="barra" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="fila"><i style="background:#D19A1E"></i><span>PROCIENCIA, no reembolsable</span><span>S/ 800,000</span></div>
+        <div class="fila"><i style="background:#fff"></i><span>Efectivo de ASPAN o de un aliado privado</span><span>S/ 134,000</span></div>
+        <div class="fila"><i style="background:#C98B9C"></i><span>Horas, equipos y logística valorizados</span><span>S/ 400,500</span></div>
+        <p>El efectivo equivale a unos S/ 5,600 por mes. Si el proyecto gana, ASPAN presenta además una garantía de S/ 80,000 antes del desembolso.</p>
+      </div>
+    </div>
+    <div class="metas"><div><b>60</b><span>empresas atendidas</span></div><div><b>20</b><span>tecnologías mapeadas</span></div><div><b>10</b><span>proyectos de I+D+i formulados</span></div><div><b>3</b><span>transferencias a empresas</span></div></div>
+  </section>
+
+  <section id="pasos">
+    <h2>Pasos a seguir</h2>
+    <p class="lead">Lo primero es la decisión del Consejo Directivo. Todo lo demás depende de esa fecha.</p>
+    <ol class="pasos">
+      <li><time>30 dic 2026</time><i></i><div><b>Reunión de presentación</b><span>ASPAN revisa la propuesta con el consultor.</span></div></li>
+      <li><time>4 ene 2027</time><i></i><div><b>Decisión del Consejo Directivo</b><span>ASPAN aprueba postular, define el aporte en efectivo y nombra al Responsable Técnico.</span></div></li>
+      <li><time>8 ene</time><i></i><div><b>Equipo y aliados</b><span>Equipo completo con CTI Vitae al día. UNALM y USIL confirman si participan.</span></div></li>
+      <li><time>13 ene</time><i></i><div><b>Plan y presupuesto</b><span>El consultor termina el plan de implementación (Anexo 7) y el presupuesto.</span></div></li>
+      <li><time>15 ene</time><i></i><div><b>Anexos firmados</b><span>Anexos 2A, 2B y 3 completos, con firma y nombre.</span></div></li>
+      <li><time>19 ene</time><i></i><div><b>Envío de la postulación</b><span>El Responsable Técnico la registra en la plataforma de PROCIENCIA.</span></div></li>
+      <li class="cierre"><time>21 ene, 13:00</time><i></i><div><b>Cierre del concurso</b><span>Después de esa hora no se recibe nada.</span></div></li>
+      <li><time>Desde 22 abr</time><i></i><div><b>Resultados</b><span>PROCIENCIA publica los proyectos seleccionados.</span></div></li>
+    </ol>
+    <div class="descarga"><div><b>Resumen y pasos a seguir</b><p>Dos páginas para imprimir o compartir con el Consejo Directivo.</p></div><a class="baja" href="anexos/Resumen-y-pasos-Panifica-Peru.pdf" download>Descargar PDF</a></div>
+  </section>
+
+  <section id="anexos">
+    <h2>Anexos para firmar</h2>
+    <p class="lead">Están en Word y siguen el texto oficial del concurso. Lo resaltado en amarillo es lo que falta completar o confirmar.</p>
+    <div class="docs">
+      <div class="doc"><div class="cod">2A</div><div><h3>Carta de compromiso de ASPAN</h3><p class="firma">Firma y sella el representante legal de ASPAN con facultad de firmar contratos.</p><p>Presenta a ASPAN, su equipo y su aporte.</p></div><a class="baja" href="anexos/Anexo-2A-ASPAN.docx" download>Descargar 2A</a></div>
+      <div class="doc"><div class="cod">2B</div><div><h3>Carta de compromiso de la UNALM</h3><p class="firma">Firma y sella el representante legal de la UNALM.</p><p>Universidad Nacional Agraria La Molina, aliada propuesta.</p></div><a class="baja" href="anexos/Anexo-2B-UNALM.docx" download>Descargar 2B UNALM</a></div>
+      <div class="doc"><div class="cod">2B</div><div><h3>Carta de compromiso de la USIL</h3><p class="firma">Firma y sella el representante legal de la USIL.</p><p>Universidad San Ignacio de Loyola, aliada propuesta.</p></div><a class="baja" href="anexos/Anexo-2B-USIL.docx" download>Descargar 2B USIL</a></div>
+      <div class="doc"><div class="cod">3</div><div><h3>Declaración jurada del Responsable Técnico</h3><p class="firma">Firma la persona que ASPAN nombre como Responsable Técnico.</p><p>Declara que el equipo cumple los requisitos.</p></div><a class="baja" href="anexos/Anexo-3-Responsable-Tecnico.docx" download>Descargar 3</a></div>
+    </div>
+    <div class="ojo"><b>Antes de firmar:</b> un anexo en blanco, sin firma o sin el nombre de quien firma deja la propuesta como No Elegible. La participación de la UNALM y la USIL está por confirmar, y los montos pueden ajustarse al cerrar el presupuesto. <a href="anexos/Anexos-oficiales-E062-2027-02.pdf" target="_blank" rel="noopener">Ver los formatos oficiales del concurso</a></div>
+  </section>
+</main>
+
+<footer><div class="caja"><div><b>Elaborado por: Mg. Ing. Jhason Alama</b><br>Consultoría SERVICIOS DE I+D+i</div><div class="datos"><a href="https://wa.me/51993029293" target="_blank" rel="noopener">993 029 293</a><a href="mailto:jhason3103@gmail.com">jhason3103@gmail.com</a></div></div></footer>
+</div>
+
+<script>
+const CODIGO = "411";
+const $ = s => document.querySelector(s);
+function abrir() {
+  $("#puerta").style.display = "none";
+  $("#demo").hidden = false;
+  $("#yt").src = "https://www.youtube.com/embed/bG4S85A-whE?rel=0";
+}
+$("#formLlave").addEventListener("submit", e => {
+  e.preventDefault();
+  if ($("#codigo").value.trim() === CODIGO) {
+    try { sessionStorage.setItem("aspan-demo", "1"); } catch (_) {}
+    abrir(); window.scrollTo(0, 0);
+  } else {
+    $("#aviso").textContent = "Código incorrecto. Vuelva a intentarlo.";
+    $("#codigo").value = ""; $("#codigo").focus();
+  }
+});
+try { if (sessionStorage.getItem("aspan-demo") === "1") abrir(); } catch (_) {}
+</script>
+</body>
+</html>
